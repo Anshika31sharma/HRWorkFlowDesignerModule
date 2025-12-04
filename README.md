@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+##  HR Workflow Designer
 
-## Getting Started
 
-First, run the development server:
+
+A clean, responsive, and feature-rich **HR Workflow Designer** built with **Next.js**, **React**, **TypeScript**, **React Flow**, and **Tailwind CSS**. It lets HR admins visually design, configure, and simulate internal workflows such as onboarding, leave approvals, and document verification.
+
+
+
+##  Features
+
+
+
+-  **Visual Workflow Canvas (React Flow)** with drag-and-drop node palette (Start, Task, Approval, Automation, End)  
+-  **Configurable Nodes** with rich forms for each type (titles, assignees, approver roles, automation actions, metadata, end messages)  
+-  **Edge Connections** to define execution order between steps with zoom, pan, and mini-map support  
+-  **Workflow Validation** (single Start node, no incoming edges to Start, unreachable node detection during simulation)  
+-  **Sandbox Simulation Panel** that serializes the graph, posts it to a mock `/api/simulate`, and shows a step-by-step execution log  
+-  **Mock Automations API** (`/api/automations`) exposing actions like `send_email`, `generate_doc`, `add_to_hris`, etc.  
+-  **Undo / Redo** powered by an in-memory history stack for nodes and edges  
+-  **Export / Import Workflow as JSON** to save and reload designs  
+-  **Responsive Layout** with collapsible sidebar (palette) and collapsible node editor on small screens  
+-  **Light, Google Sheets–style Palette** using Tailwind CSS for a clean, professional UI  
+
+
+
+##  Tech Stack
+
+
+
+| Tool         | Purpose                                   |
+|--------------|-------------------------------------------|
+| Next.js      | React framework & App Router              |
+| React        | UI layer and component model              |
+| TypeScript   | Type safety and better DX                 |
+| React Flow   | Workflow graph canvas & node/edge system  |
+| Tailwind CSS | Utility‑first styling & responsive design |
+| Fetch / APIs | Mock `/api/automations` and `/api/simulate` routes |
+
+
+
+##  Installation
+
+
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Anshika31sharma/HRWorkFlowDesignerModule
+cd HRWorkFlowDesignerModule
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Anshika Sharma**
