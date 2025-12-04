@@ -96,31 +96,31 @@ function Sidebar({ onDragStart, isOpen, onClose }: { onDragStart: (type: string)
       
       <div className="p-3 lg:p-4 flex-1 overflow-y-auto">
         <h3 className="font-semibold mb-3 lg:mb-4 text-slate-200 text-xs lg:text-sm uppercase tracking-wide">Node Palette</h3>
-        <div className="space-y-2">
-          {nodes.map((n) => (
-            <div
-              key={n.type}
-              draggable
-              onDragStart={(e) => {
-                e.dataTransfer.setData("application/reactflow", n.type);
-                onDragStart(n.type);
-              }}
+      <div className="space-y-2">
+        {nodes.map((n) => (
+          <div
+            key={n.type}
+            draggable
+            onDragStart={(e) => {
+              e.dataTransfer.setData("application/reactflow", n.type);
+              onDragStart(n.type);
+            }}
               className={`p-2.5 lg:p-3 rounded-lg cursor-grab active:cursor-grabbing bg-gradient-to-r ${n.color} border border-slate-300 hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2 lg:gap-3 text-slate-800`}
-            >
+          >
               <span className="text-xl lg:text-2xl">{n.icon}</span>
               <span className="font-medium text-sm lg:text-base">{n.label}</span>
-            </div>
-          ))}
-        </div>
+          </div>
+        ))}
+      </div>
         
         <div className="mt-6 lg:mt-8 p-3 lg:p-4 bg-slate-800/50 rounded-lg border border-slate-700">
           <p className="text-xs lg:text-sm font-semibold text-slate-200 mb-2">Instructions</p>
           <ol className="text-xs text-slate-300 space-y-1.5 list-decimal ml-4">
-            <li>Drag node to canvas</li>
-            <li>Connect nodes with edges</li>
+          <li>Drag node to canvas</li>
+          <li>Connect nodes with edges</li>
             <li>Select a node to edit</li>
             <li>Test workflow in sandbox</li>
-          </ol>
+        </ol>
         </div>
       </div>
       
@@ -167,32 +167,32 @@ function NodeEditor({
         <div className="space-y-4">
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Start Title</label>
-            <input
-              value={data.title || ""}
-              onChange={(e) => onChange({ title: e.target.value })}
+          <input
+            value={data.title || ""}
+            onChange={(e) => onChange({ title: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent"
-              placeholder="Workflow Start"
-            />
+            placeholder="Workflow Start"
+          />
           </div>
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">
               Metadata (key=value, comma separated)
             </label>
-            <input
-              value={
-                data.metadata ? Object.entries(data.metadata).map(([k, v]) => `${k}=${v}`).join(",") : ""
-              }
-              onChange={(e) => {
-                const m: Record<string, string> = {};
-                e.target.value.split(",").forEach((part) => {
-                  const [k, v] = part.split("=").map((s) => s?.trim());
-                  if (k) m[k] = v || "";
-                });
-                onChange({ metadata: m });
-              }}
+          <input
+            value={
+              data.metadata ? Object.entries(data.metadata).map(([k, v]) => `${k}=${v}`).join(",") : ""
+            }
+            onChange={(e) => {
+              const m: Record<string, string> = {};
+              e.target.value.split(",").forEach((part) => {
+                const [k, v] = part.split("=").map((s) => s?.trim());
+                if (k) m[k] = v || "";
+              });
+              onChange({ metadata: m });
+            }}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent"
-              placeholder="env=prod,retry=3"
-            />
+            placeholder="env=prod,retry=3"
+          />
           </div>
         </div>
       )}
@@ -203,41 +203,40 @@ function NodeEditor({
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">
               Title <span className="text-slate-600">*</span>
             </label>
-            <input
-              value={data.title || ""}
-              onChange={(e) => onChange({ title: e.target.value })}
+          <input
+            value={data.title || ""}
+            onChange={(e) => onChange({ title: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
-              placeholder="Collect documents"
-            />
+            placeholder="Collect documents"
+          />
           </div>
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Description</label>
-            <textarea
-              value={data.description || ""}
-              onChange={(e) => onChange({ description: e.target.value })}
-              className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+          <textarea
+            value={data.description || ""}
+            onChange={(e) => onChange({ description: e.target.value })}
+              className="w-full sm:rows-3 border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
               rows={3}
-              className="sm:rows-3"
               placeholder="Task description..."
-            />
+          />
           </div>
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Assignee</label>
-            <input
-              value={data.assignee || ""}
-              onChange={(e) => onChange({ assignee: e.target.value })}
+          <input
+            value={data.assignee || ""}
+            onChange={(e) => onChange({ assignee: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
               placeholder="john.doe@company.com"
-            />
+          />
           </div>
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Due Date</label>
-            <input
+          <input
               type="date"
-              value={data.dueDate || ""}
-              onChange={(e) => onChange({ dueDate: e.target.value })}
+            value={data.dueDate || ""}
+            onChange={(e) => onChange({ dueDate: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
-            />
+          />
           </div>
         </div>
       )}
@@ -246,18 +245,18 @@ function NodeEditor({
         <div className="space-y-4">
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Title</label>
-            <input
-              value={data.title || ""}
-              onChange={(e) => onChange({ title: e.target.value })}
+          <input
+            value={data.title || ""}
+            onChange={(e) => onChange({ title: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent"
               placeholder="Manager Approval"
-            />
+          />
           </div>
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Approver Role</label>
             <select
-              value={data.approverRole || ""}
-              onChange={(e) => onChange({ approverRole: e.target.value })}
+            value={data.approverRole || ""}
+            onChange={(e) => onChange({ approverRole: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent"
             >
               <option value="">Select role...</option>
@@ -269,13 +268,13 @@ function NodeEditor({
           </div>
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Auto-approve Threshold</label>
-            <input
-              type="number"
-              value={data.autoApproveThreshold ?? ""}
-              onChange={(e) => onChange({ autoApproveThreshold: Number(e.target.value || 0) })}
+          <input
+            type="number"
+            value={data.autoApproveThreshold ?? ""}
+            onChange={(e) => onChange({ autoApproveThreshold: Number(e.target.value || 0) })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent"
-              placeholder="0"
-            />
+            placeholder="0"
+          />
           </div>
         </div>
       )}
@@ -284,27 +283,27 @@ function NodeEditor({
         <div className="space-y-4">
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Title</label>
-            <input
-              value={data.title || ""}
-              onChange={(e) => onChange({ title: e.target.value })}
+          <input
+            value={data.title || ""}
+            onChange={(e) => onChange({ title: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
               placeholder="Send Email Notification"
-            />
+          />
           </div>
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">Action</label>
-            <select
-              value={data.actionId || ""}
-              onChange={(e) => onChange({ actionId: e.target.value, actionParams: {} })}
+          <select
+            value={data.actionId || ""}
+            onChange={(e) => onChange({ actionId: e.target.value, actionParams: {} })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
-            >
+          >
               <option value="">-- Choose action --</option>
-              {actions.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.label}
-                </option>
-              ))}
-            </select>
+            {actions.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.label}
+              </option>
+            ))}
+          </select>
           </div>
 
           {data.actionId && (
@@ -332,21 +331,21 @@ function NodeEditor({
         <div className="space-y-4">
           <div>
             <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1 sm:mb-1.5">End Message</label>
-            <input
-              value={data.endMessage || ""}
-              onChange={(e) => onChange({ endMessage: e.target.value })}
+          <input
+            value={data.endMessage || ""}
+            onChange={(e) => onChange({ endMessage: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-600 focus:border-transparent"
-              placeholder="Workflow complete"
-            />
+            placeholder="Workflow complete"
+          />
           </div>
           <div>
             <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={!!data.summary}
-                onChange={(e) => onChange({ summary: e.target.checked })}
+            <input
+              type="checkbox"
+              checked={!!data.summary}
+              onChange={(e) => onChange({ summary: e.target.checked })}
                 className="w-4 h-4 text-slate-700 border-slate-300 rounded focus:ring-slate-600"
-              />
+            />
               <span className="text-sm text-slate-700">Show summary on completion</span>
             </label>
           </div>
@@ -580,7 +579,7 @@ function FlowApp() {
             </button>
             <h1 className="text-base sm:text-lg font-bold text-slate-800">HR Workflow Designer</h1>
             <span className="hidden sm:inline text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded">Canvas</span>
-          </div>
+            </div>
           <div className="flex items-center gap-1 sm:gap-2 flex-wrap w-full sm:w-auto">
             <button
               onClick={undo}
@@ -644,8 +643,8 @@ function FlowApp() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
             </button>
+            </div>
           </div>
-        </div>
 
         {/* Main canvas area */}
         <div className="flex-1 relative">
@@ -679,10 +678,10 @@ function FlowApp() {
               />
             </ReactFlow>
           </div>
-        </div>
+          </div>
 
         {/* Bottom status bar */}
-        {validationErrors.length > 0 && (
+            {validationErrors.length > 0 && (
           <div className="bg-amber-50 border-t border-amber-200 px-2 sm:px-4 py-2 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2 text-xs sm:text-sm text-amber-800">
             <span className="font-semibold">Validation Errors:</span>
             <div className="flex flex-wrap gap-1 sm:gap-2">
@@ -690,9 +689,9 @@ function FlowApp() {
                 <span key={i}>{e}</span>
               ))}
             </div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
 
       {/* Right sidebar - Node Editor */}
       <div className={`
@@ -745,7 +744,7 @@ function FlowApp() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {sandboxLog.map((item: any, idx: number) => (
+              {sandboxLog.map((item: any, idx: number) => (
                     <div
                       key={idx}
                       className="p-4 bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
@@ -772,6 +771,6 @@ function FlowApp() {
           </div>
         </div>
       )}
-    </div>
+      </div>
   );
 }
